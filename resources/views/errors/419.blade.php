@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('title', 'Сесія завершилася')
+@section('code', '419')
+@section('heading', 'Сесія завершилася')
+@section('text', 'Оновіть сторінку та повторіть дію ще раз.')

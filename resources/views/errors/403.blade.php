@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('title', 'Доступ заборонено')
+@section('code', '403')
+@section('heading', 'Доступ заборонено')
+@section('text', $exception->getMessage() ?: 'У вас немає прав для перегляду цієї сторінки.')
