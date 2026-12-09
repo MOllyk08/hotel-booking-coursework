@@ -23,8 +23,8 @@
 <div class="min-h-full lg:grid lg:grid-cols-[264px_1fr]">
     {{-- Бічна панель --}}
     <aside id="admin-sidebar"
-           class="fixed inset-y-0 left-0 z-50 w-72 bg-slate-950 max-lg:hidden lg:sticky lg:top-0 lg:h-screen lg:w-auto">
-        <div class="flex h-full flex-col px-4 py-6">
+           class="fixed inset-y-0 left-0 z-50 w-72 bg-slate-950 max-lg:hidden lg:static lg:w-auto">
+        <div class="flex h-full flex-col overflow-y-auto px-4 py-6 lg:sticky lg:top-0 lg:h-screen">
             <a href="{{ route('admin.dashboard') }}" class="px-2"><x-logo dark/></a>
             <p class="mt-2 px-2 text-xs font-semibold tracking-wider text-slate-500 uppercase">Адміністративна панель</p>
 

@@ -41,10 +41,9 @@
                 <thead>
                 <tr>
                     <th>Готель</th>
-                    <th>Категорія</th>
                     <th>Сезон</th>
-                    <th class="text-center">Номерів</th>
-                    <th class="text-center">Активних бронювань</th>
+                    <th class="text-center">Місць</th>
+                    <th class="text-center">Активних заявок</th>
                     <th>Статус</th>
                     <th class="text-right">Дії</th>
                 </tr>
@@ -57,11 +56,10 @@
                                 <img src="{{ $hotel->imageUrl() }}" alt="" class="size-12 shrink-0 rounded-xl object-cover">
                                 <div class="min-w-0">
                                     <a href="{{ route('admin.hotels.show', $hotel) }}" class="block max-w-64 truncate font-semibold text-slate-900 hover:text-brand-700">{{ $hotel->title }}</a>
-                                    <p class="text-xs text-slate-500">{{ $hotel->city }} · <x-stars :count="$hotel->stars" size="size-3" class="align-middle"/></p>
+                                    <p class="text-xs text-slate-500">{{ $hotel->city }} · {{ $hotel->category->name }} · {{ $hotel->stars }}★</p>
                                 </div>
                             </div>
                         </td>
-                        <td class="whitespace-nowrap">{{ $hotel->category->name }}</td>
                         <td class="whitespace-nowrap text-xs">{{ $hotel->starts_at->format('d.m.Y') }}<br><span class="text-slate-400">до {{ $hotel->ends_at->format('d.m.Y') }}</span></td>
                         <td class="text-center font-semibold">{{ $hotel->capacity }}</td>
                         <td class="text-center">
@@ -69,7 +67,7 @@
                         </td>
                         <td><x-hotel-status :status="$hotel->status"/></td>
                         <td>
-                            <div class="flex justify-end gap-1.5">
+                            <div class="flex justify-end gap-1">
                                 <a href="{{ route('admin.hotels.show', $hotel) }}" class="icon-btn" title="Переглянути"><x-icon name="eye" class="size-4"/></a>
                                 <a href="{{ route('admin.hotels.edit', $hotel) }}" class="icon-btn" title="Редагувати"><x-icon name="pencil" class="size-4"/></a>
                                 <a href="{{ route('admin.hotels.bookings', $hotel) }}" class="icon-btn" title="Бронювання"><x-icon name="list" class="size-4"/></a>
@@ -97,7 +95,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="7" class="py-10 text-center text-slate-500">Готелів не знайдено.</td></tr>
+                    <tr><td colspan="6" class="py-10 text-center text-slate-500">Готелів не знайдено.</td></tr>
                 @endforelse
                 </tbody>
             </table>
