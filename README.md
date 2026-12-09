@@ -1,59 +1,112 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# «Затишно» — сервіс бронювання готелів (Laravel 12)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+WEB-застосунок курсової роботи «Розроблення WEB-застосунку — сервісу бронювання готелів».
+Архітектура MVC: PHP 8.2+ · Laravel 12 · Blade · Tailwind CSS 4 · JavaScript · Vite 7 · MariaDB/MySQL · Eloquent ORM.
 
-## About Laravel
+## Можливості
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Роль | Функції |
+|---|---|
+| Гість | Головна сторінка з актуальними готелями, каталог (пошук за назвою/містом, фільтри за категорією, датами, гостями, зірками, ціною, сортування, пагінація по 9), детальна сторінка з галереєю й доступністю номерів, реєстрація, вхід |
+| Користувач | Бронювання номера на дати з розрахунком вартості, сторінка підтвердження, особистий кабінет, скасування власних бронювань |
+| Адміністратор | Огляд, CRUD готелів (типи номерів, зручності, головне фото й галерея), публікація/архівування, категорії, користувачі, усі бронювання, заявки на конкретний готель, статистика |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Бронювання виконується в транзакції з блокуванням рядків (`SELECT … FOR UPDATE`): номер не можна забронювати двічі на ті самі ночі навіть за одночасних запитів.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Вимоги
 
-## Learning Laravel
+- PHP **8.2+** з розширеннями `pdo_mysql`, `mbstring`, `fileinfo`, `gd`, `intl` (для тестів на SQLite — `pdo_sqlite`)
+- Composer 2
+- Node.js 20+ і npm
+- MariaDB 10.6+ або MySQL 8
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Встановлення
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+# 1. Залежності
+composer install
+npm install
 
-## Laravel Sponsors
+# 2. Налаштування
+cp .env.example .env            # Windows: copy .env.example .env
+php artisan key:generate
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Створіть базу даних (phpMyAdmin, HeidiSQL або консоль):
 
-### Premium Partners
+```sql
+CREATE DATABASE hotel_booking CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+У файлі `.env` вкажіть параметри підключення:
 
-## Contributing
+```dotenv
+DB_CONNECTION=mariadb      # для MySQL: mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=hotel_booking
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+# 3. Таблиці та демонстраційні дані (16 готелів, 6 користувачів, 19 бронювань)
+php artisan migrate --seed
+php artisan storage:link
 
-## Code of Conduct
+# 4. Збирання CSS/JS і запуск
+npm run build
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Відкрийте http://127.0.0.1:8000. Для розробки замість `npm run build` можна запустити `npm run dev` в окремому терміналі.
 
-## Security Vulnerabilities
+## Облікові записи для перевірки
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Роль | E-mail | Пароль |
+|---|---|---|
+| Адміністратор | admin@zatyshno.test | Admin12345 |
+| Користувач | olena@zatyshno.test | User12345 |
+| Користувачі | andrii@, maria@, iryna@, dmytro@zatyshno.test | User12345 |
 
-## License
+Дати сезонів і бронювань у сідерах задаються відносно поточного дня. Перед демонстрацією відновіть дані командою:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan migrate:fresh --seed
+```
+
+## Тести
+
+```bash
+php artisan test                                   # SQLite у пам’яті (phpunit.xml)
+```
+
+Для запуску на MariaDB/MySQL створіть окрему базу (наприклад, `hotel_booking_test`) і виконайте:
+
+```bash
+DB_CONNECTION=mariadb DB_DATABASE=hotel_booking_test php artisan test
+```
+
+Результат: 81 тест, 303 перевірки (Feature + Unit).
+
+## Структура
+
+```
+app/Http/Controllers      Home, Hotel, Booking, Account, Auth/*, Admin/*
+app/Http/Requests         валідація форм (Form Request)
+app/Http/Middleware       EnsureUserIsAdmin (псевдонім admin)
+app/Policies              HotelPolicy, BookingPolicy
+app/Services              BookingService, AvailabilityService
+app/Models                User, Category, Hotel, Room, Booking, Amenity, HotelImage
+database/migrations       users, categories, hotels, rooms, bookings, amenities, amenity_hotel, hotel_images
+database/seeders          демонстраційні дані + images/ (ілюстрації готелів)
+resources/views           Blade-шаблони (layouts, components, сторінки)
+resources/css, js         Tailwind CSS 4, клієнтські сценарії
+routes/web.php            маршрути
+tests/Feature, tests/Unit автоматизовані тести
+```
+
+## Примітки
+
+- Назви, адреси й описи готелів вигадані; зображення — векторні ілюстрації, створені для проєкту. Їх можна замінити реальними фотографіями через адмін-панель (JPEG/PNG/WebP до 2 МБ).
+- Таблиці `hotels` і `bookings` реалізують сутності `items` і `applications` з методички (усі обов’язкові поля, зв’язки та унікальна пара `user_id + hotel_id` збережені).
