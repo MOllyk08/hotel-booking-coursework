@@ -1,11 +1,178 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/manrope';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Manrope Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+
+    /* Фірмовий колір «Затишно» — глибокий бірюзовий */
+    --color-brand-50: #effaf8;
+    --color-brand-100: #d6f3ee;
+    --color-brand-200: #aee6dd;
+    --color-brand-300: #7dd2c6;
+    --color-brand-400: #4bb7aa;
+    --color-brand-500: #2a9b8f;
+    --color-brand-600: #1d7d74;
+    --color-brand-700: #1b645e;
+    --color-brand-800: #1a504c;
+    --color-brand-900: #183f3c;
+    --color-brand-950: #0a2422;
+
+    /* Теплий акцент для цін і рейтингу */
+    --color-sun-400: #f7b955;
+    --color-sun-500: #ee9d2b;
+    --color-sun-600: #d27f17;
+
+    --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+    --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.05), 0 18px 40px -16px rgb(15 23 42 / 0.25);
+}
+
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-stone-50 text-slate-800;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-display tracking-tight text-slate-900;
+    }
+
+    [x-cloak], [hidden] {
+        display: none !important;
+    }
+}
+
+@utility container-page {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+            focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility btn-primary {
+        @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700 focus-visible:outline-brand-600;
+}
+
+@utility btn-accent {
+        @apply btn bg-sun-500 text-slate-950 shadow-sm hover:bg-sun-400 focus-visible:outline-sun-500;
+}
+
+@utility btn-secondary {
+        @apply btn border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50;
+}
+
+@utility btn-ghost {
+        @apply btn text-slate-600 hover:bg-slate-100 hover:text-slate-900;
+}
+
+@utility btn-danger {
+        @apply btn bg-rose-600 text-white shadow-sm hover:bg-rose-700 focus-visible:outline-rose-600;
+}
+
+
+
+@utility icon-btn {
+        @apply inline-flex size-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500
+            transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900;
+}
+
+@utility label {
+        @apply mb-1.5 block text-sm font-medium text-slate-700;
+}
+
+@utility input {
+        @apply block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs
+            placeholder:text-slate-400 transition focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none;
+}
+
+
+@utility field-error {
+        @apply mt-1.5 flex items-start gap-1 text-xs font-medium text-rose-600;
+}
+
+@utility card {
+        @apply rounded-2xl border border-slate-200/70 bg-white shadow-card;
+}
+
+@utility badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+}
+
+@utility section-title {
+        @apply text-2xl font-extrabold sm:text-3xl;
+}
+
+@utility eyebrow {
+        @apply text-xs font-bold tracking-[0.18em] text-brand-600 uppercase;
+}
+
+@utility table-clean {
+        @apply min-w-full divide-y divide-slate-100 text-sm;
+}
+
+@utility admin-nav-link {
+        @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white;
+}
+
+/* Складені селектори — поза шарами, щоб мати пріоритет над утилітами */
+.input.input-error {
+    @apply border-rose-400 focus:border-rose-500 focus:ring-rose-500/15;
+}
+
+@layer components {
+    .table-clean thead th {
+        @apply bg-slate-50/80 px-4 py-3 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase;
+    }
+
+    .table-clean tbody td {
+        @apply px-4 py-3 align-middle text-slate-700;
+    }
+
+    .table-clean tbody tr {
+        @apply transition hover:bg-slate-50/60;
+    }
+
+
+    .prose-hotel p {
+        @apply mb-4 leading-7 text-slate-600 last:mb-0;
+    }
+}
+
+/* Пульсуюча крапка для «наживо» індикаторів */
+@keyframes soft-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .45; }
+}
+
+.animate-soft-pulse {
+    animation: soft-pulse 2s ease-in-out infinite;
+}
+
+/* Модальне вікно підтвердження */
+.modal-backdrop {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm;
+}
+
+.admin-nav-link.is-active {
+    @apply bg-brand-500/15 text-white ring-1 ring-brand-400/30;
+}
+
+/* Розміри кнопок — поза шарами, щоб перекривати базові відступи .btn-* */
+.btn-sm {
+    @apply rounded-lg px-3 py-1.5 text-xs;
+}
+
+.btn-lg {
+    @apply rounded-2xl px-6 py-3.5 text-base;
 }
